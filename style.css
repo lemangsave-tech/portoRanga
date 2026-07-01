@@ -1,0 +1,1063 @@
+/* RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #1a202c; /* Warna gelap background sesuai referensi */
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* NAVBAR STYLES */
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgba(26, 32, 44, 0.95);
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 40px;
+}
+
+.logo a {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo a span {
+    color: #f59e0b; /* Aksen Oranye */
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #a0aec0;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #fff;
+}
+
+.btn-contact-nav {
+    background-color: #fff;
+    color: #1a202c;
+    padding: 8px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-contact-nav:hover {
+    background-color: #f59e0b;
+    color: #fff;
+}
+
+/* HERO SECTION STYLES */
+.hero-container {
+    max-width: 1200px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 120px 40px 60px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+    z-index: 2;
+}
+
+.hero-subtitle {
+    font-size: 28px;
+    color: #fff;
+    font-weight: 400;
+}
+
+.hero-title {
+    font-size: 56px;
+    color: #f59e0b; /* Warna nama kuning/oranye emas */
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.hero-tags {
+    font-size: 14px;
+    color: #a0aec0;
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+.hero-description {
+    font-size: 16px;
+    color: #e2e8f0;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary {
+    background-color: #f59e0b;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #d97706;
+}
+
+.btn-secondary {
+    border: 1px solid #f59e0b;
+    color: #f59e0b;
+    padding: 12px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #f59e0b;
+    color: #fff;
+}
+
+/* FOTO DAN EFEK ORNAMEN KANAN */
+.hero-image-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    height: 450px;
+}
+
+/* Background blok oranye di pojok kanan atas belakang foto */
+.orange-bg-shape {
+    position: absolute;
+    top: -20px;
+    right: -40px;
+    width: 300px;
+    height: 350px;
+    background-color: #f59e0b;
+    z-index: 1;
+    border-bottom-left-radius: 20px;
+}
+
+/* Ornamen lingkaran titik-titik (menggunakan trik gradien CSS) */
+.dotted-circle {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background-image: radial-gradient(#f59e0b 2px, transparent 2px);
+    background-size: 15px 15px;
+    z-index: 1;
+    right: 20px;
+}
+
+/* Bingkai Foto Lingkaran Utama */
+.image-circle {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    border: 8px solid #1a202c; /* Memberi jarak pemisah */
+    overflow: hidden;
+    position: relative;
+    z-index: 3;
+    right: 35px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.image-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* FOOTER STYLES */
+footer {
+    background-color: #11141a;
+    color: #718096;
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+    border-top: 1px solid #2d3748;
+}
+
+/* RESPONSIVE LAYOUT UNTUK LAYAR KECIL */
+@media (max-width: 968px) {
+    .hero-container {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 140px;
+    }
+    
+    .hero-image-wrapper {
+        justify-content: center;
+        margin-bottom: 40px;
+        width: 100%;
+    }
+    
+    .orange-bg-shape {
+        right: 10%;
+    }
+    
+    .dotted-circle {
+        right: auto;
+    }
+    
+    .image-circle {
+        right: auto;
+    }
+    
+    .hero-buttons {
+        justify-content: center;
+    }
+    
+    .nav-links {
+        display: none; /* Kamu bisa kembangkan ke hamburger menu nanti */
+    }
+}
+
+/* ==========================================================================
+   CONTACT SECTION SPECIFIC STYLES 
+   ========================================================================== */
+
+.contact-container {
+    max-width: 1200px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 140px 40px 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #1a202c;
+}
+
+/* KUNCI UTAMA: ANIMASI ZOOM & RENGGANG-RAPAT RANDOM STYLE UNTUK JUDUL SEMUA PAGE */
+.contact-title {
+    font-size: 46px;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    letter-spacing: 20px;
+    margin-bottom: 40px;
+    opacity: 0;
+    filter: blur(12px);
+    animation: zoomReveal 1.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes zoomReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.6);
+        letter-spacing: 25px;
+        filter: blur(15px);
+    }
+    60% {
+        opacity: 0.6;
+        filter: blur(4px);
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        letter-spacing: 4px; /* Huruf merapat rapi kembali */
+        filter: blur(0);
+    }
+}
+
+/* WRAPPER FOTO PROFIL DENGAN LIGHTING BACKGROUND */
+.contact-image-wrapper {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+/* Efek lingkaran glow pendar oranye lembut di belakang foto */
+.contact-bg-glow {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.35) 0%, rgba(26, 32, 44, 0) 70%);
+    border-radius: 50%;
+    z-index: 1;
+    animation: softPulse 3s infinite ease-in-out;
+}
+
+@keyframes softPulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+/* Ornamen Titik-titik Melingkar */
+.contact-dotted-circle {
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    background-image: radial-gradient(#f59e0b 2px, transparent 2px);
+    background-size: 14px 14px;
+    z-index: 1;
+}
+
+/* Frame Bundar Foto Profil */
+.contact-image-circle {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    border: 6px solid #1a202c;
+    overflow: hidden;
+    z-index: 2;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+.contact-image-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ROW LAYER UNTUK SOSMED HORIZONTAL CENTERED */
+.social-links-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    z-index: 2;
+}
+
+/* Komponen Kartu Bulat Sosmed */
+.social-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #a0aec0;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background-color: #2d3748; /* Warna abu gelap dasar */
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.social-icon svg {
+    width: 34px;
+    height: 34px;
+    transition: transform 0.4s ease;
+}
+
+/* HOVER ANIMASI BACKGROUND & NEON EFFECT */
+.social-card.wa:hover .social-icon {
+    background-color: #25D366;
+    box-shadow: 0 0 35px rgba(37, 211, 102, 0.7);
+}
+
+.social-card.ig:hover .social-icon {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    box-shadow: 0 0 35px rgba(220, 39, 67, 0.7);
+}
+
+.social-card.tt:hover .social-icon {
+    background-color: #000000;
+    box-shadow: -6px -6px 20px rgba(0, 242, 234, 0.6), 6px 6px 20px rgba(254, 44, 85, 0.6);
+}
+
+/* Efek Mengambang Saat Mouse Menempel */
+.social-card:hover {
+    transform: translateY(-10px);
+    color: #ffffff;
+}
+
+.social-card:hover .social-icon svg {
+    transform: scale(1.2) rotate(10deg);
+}
+
+/* Responsive Handler untuk HP */
+@media (max-width: 986px) {
+  /* 1. PERBAIKAN NAVIGASI (Sempurna untuk Tablet & HP) */
+    nav {
+        display: flex;
+        flex-wrap: wrap; /* Memaksa elemen turun ke bawah jika layar sempit */
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+
+    .logo {
+        order: 1; /* Logo tetap di kiri atas */
+    }
+
+    .btn-contact-nav {
+        order: 2; /* Tombol Contact Me tetap di kanan atas */
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+
+    .nav-links {
+        order: 3; /* Barisan menu otomatis turun ke baris baru di bawah logo */
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap; /* AGAR DI HP BISA MEMBUAT BARIS BARU JIKA TIDAK MUAT */
+        gap: 20px;
+        padding: 5px 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .nav-links li {
+        margin: 0;
+    }
+
+    .nav-links li a {
+        font-size: 14px; 
+        display: inline-block;
+    }
+
+    /* ----------------------------------------------------------------------
+       KONTROL KHUSUS SCREEN HP (LAYAR SANGAT SEMPIT < 480px)
+       ---------------------------------------------------------------------- */
+    @media (max-width: 480px) {
+        nav {
+            padding: 10px 15px;
+            gap: 10px;
+        }
+
+        .nav-links {
+            gap: 12px; /* Memperkecil jarak antar menu agar muat di HP */
+            justify-content: center;
+        }
+
+        .nav-links li a {
+            font-size: 12px; /* Mengecilkan ukuran tulisan khusus di layar HP */
+        }
+        
+        /* Menambah kelonggaran atas agar konten tidak tertutup navigasi dua baris */
+        .motivation-page-container,
+        .contact-container,
+        .gallery-container,
+        .about-page-container,
+        .hobby-page-container {
+            padding-top: 200px !important; 
+        }
+    }
+
+    /* 2. PENGATURAN HERO SECTION (HOMEPAGE KEMARIN) */
+    .hero-container {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 180px; 
+    }
+    
+    .hero-image-wrapper {
+        justify-content: center;
+        margin-bottom: 40px;
+        width: 100%;
+    }
+    
+    .orange-bg-shape {
+        right: 10%;
+    }
+    
+    .dotted-circle {
+        right: auto;
+    }
+    
+    .image-circle {
+        right: auto;
+    }
+    
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    /* 3. PENYESUAIAN JARAK ATAS UNTUK PAGE LAIN (TABLET MODE) */
+    .motivation-page-container,
+    .contact-container,
+    .gallery-container,
+    .about-page-container,
+    .hobby-page-container {
+        padding-top: 180px !important; 
+    }
+}
+
+/* ==========================================================================
+   GALLERY PAGE SPECIFIC STYLES
+   ========================================================================== */
+
+.gallery-container {
+    max-width: 1200px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 140px 40px 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* SECTION SHORTCUT ATAS DENGAN ANIMASI FADE IN OUT LOOPING */
+.gallery-shortcuts {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 80px;
+    width: 100%;
+}
+
+.shortcut-card {
+    text-decoration: none;
+    text-align: center;
+    color: #ffffff;
+    width: 220px;
+    /* Efek animasi fade-in-out berulang secara konstan */
+    animation: pulseFade 4s infinite ease-in-out;
+    transition: transform 0.3s ease;
+}
+
+@keyframes pulseFade {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+.shortcut-image {
+    width: 100%;
+    height: 140px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid #2d3748;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.4s ease;
+}
+
+.shortcut-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.shortcut-card h3 {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+/* KONDISI HOVER: Animasi pulse dihentikan, bayangan menyala tajam */
+.shortcut-card:hover {
+    animation-play-state: paused; /* Animasi berkedip berhenti di posisi aktif */
+    transform: translateY(-8px);
+}
+
+.shortcut-card:hover .shortcut-image {
+    border-color: #f59e0b;
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.6); /* Efek bayangan berpendar oranye */
+}
+
+.shortcut-card:hover h3 {
+    color: #f59e0b;
+}
+
+/* DETAIL AREA SUB BAB MEMORI */
+.gallery-details-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+}
+
+.memory-section {
+    width: 100%;
+    scroll-margin-top: 100px; /* Jarak aman scroll terhenti agar tidak tertutup navbar fixed */
+}
+
+/* Judul Sub Bab dengan Animasi Konsisten */
+.memory-subtitle {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f59e0b;
+    border-left: 4px solid #f59e0b;
+    padding-left: 15px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+/* Row Flexbox untuk Foto & Cerita */
+.memory-row {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    background-color: #1e2430;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.memory-row.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Photo Box mengikuti aspek rasio gambar asli (misal 16:9) */
+.memory-photo-box {
+    flex: 1.2;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.memory-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Pembagian Grid Khusus untuk bagian Friends (2 foto berdampingan) */
+.memory-photo-box.dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    background: none;
+    box-shadow: none;
+}
+
+.memory-photo-box.dual-grid img {
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+/* Text Box untuk keterangan narasi memori */
+.memory-text-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.memory-meta {
+    font-size: 13px;
+    color: #a0aec0;
+    font-weight: 300;
+}
+
+.memory-text-box p {
+    font-size: 15px;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+/* Responsive Layar Ponsel Pintar */
+@media (max-width: 850px) {
+    .gallery-shortcuts {
+        gap: 15px;
+    }
+    .shortcut-card {
+        width: 100%;
+    }
+    .shortcut-image {
+        height: 100px;
+    }
+    .memory-row, .memory-row.reverse {
+        flex-direction: column;
+        gap: 25px;
+        padding: 20px;
+    }
+    .gallery-details-wrapper {
+        gap: 60px;
+    }
+}
+
+/* ==========================================================================
+   ABOUT PAGE SPECIFIC STYLES
+   ========================================================================== */
+
+.about-page-container {
+    max-width: 1000px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 140px 40px 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Kotak utama yang menampung teks cerita */
+.about-card-box {
+    width: 100%;
+    background-color: #1e2430; /* Background gelap serasi dengan kotak galeri/kontak */
+    padding: 45px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek angkat sedikit saat kotak didekati mouse */
+.about-card-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Judul Bold di dalam kotak */
+.about-card-title {
+    font-size: 24px;
+    font-weight: 700; /* Teks Tebal */
+    color: #f59e0b; /* Warna aksen oranye khas proyek kita */
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #f59e0b;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* Pengaturan spasi paragraf cerita */
+.about-card-text p {
+    font-size: 16px;
+    color: #e2e8f0;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-align: justify; /* Membuat rata kanan-kiri agar rapi dibaca */
+}
+
+/* Menghilangkan margin bawah di paragraf terakhir */
+.about-card-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* Responsive untuk layar smartphone */
+@media (max-width: 600px) {
+    .about-card-box {
+        padding: 25px;
+    }
+    .about-card-title {
+        font-size: 20px;
+    }
+    .about-card-text p {
+        font-size: 14px;
+        text-align: left; /* Di layar kecil lebih nyaman rata kiri */
+    }
+}
+
+/* ==========================================================================
+   HOBBY PAGE SPECIFIC STYLES
+   ========================================================================= */
+
+.hobby-page-container {
+    max-width: 1200px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 140px 40px 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Detail wrapper untuk membungkus section hobi */
+.hobby-details-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+}
+
+.hobby-section {
+    width: 100%;
+    scroll-margin-top: 100px; /* Jarak scroll agar tidak tertabrak navbar fixed */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Membuat judul sub-hobi di tengah */
+}
+
+/* Subtitle Hobi Center */
+.hobby-subtitle {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f59e0b;
+    border-bottom: 3px solid #f59e0b;
+    padding-bottom: 8px;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+    text-align: center;
+    display: inline-block;
+}
+
+/* Kotak Hobi dengan Layout Vertikal ke bawah (Foto selalu di tengah) */
+.hobby-center-box {
+    max-width: 800px;
+    width: 100%;
+    background-color: #1e2430;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Mengunci konten anak di tengah horizontal */
+    gap: 30px;
+    text-align: center; /* Teks penjelasan ikut di tengah */
+}
+
+/* Kontainer foto dengan aspek rasio asli gambar */
+.hobby-photo-wrapper {
+    width: 100%;
+    max-width: 650px; /* Lebar maksimal foto agar proporsional di tengah */
+    aspect-ratio: 16 / 9; /* Mengikuti konsep resolusi foto galeri kemarin */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.hobby-photo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Teks dan Penjelasan */
+.hobby-text-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.hobby-timeline {
+    font-size: 14px;
+    color: #f59e0b;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.hobby-text-wrapper p {
+    font-size: 15px;
+    color: #e2e8f0;
+    line-height: 1.8;
+    text-align: center; /* Teks dibuat rata tengah sesuai permintaanmu */
+}
+
+/* Responsive untuk smartphone layar kecil */
+@media (max-width: 650px) {
+    .hobby-center-box {
+        padding: 20px;
+    }
+    .hobby-subtitle {
+        font-size: 18px;
+    }
+    .hobby-text-wrapper p {
+        font-size: 14px;
+    }
+}
+
+/* ==========================================================================
+   MOTIVATION PAGE SPECIFIC STYLES
+   ========================================================================== */
+
+.motivation-page-container {
+    max-width: 1200px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 140px 40px 60px 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Memastikan judul besar berada presisi di tengah */
+.text-center {
+    text-align: center;
+    margin-bottom: 50px;
+    width: 100%;
+}
+
+/* Penataan Layout 6 Kotak menggunakan CSS Grid */
+.motivation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 Kolom sejajar di desktop */
+    gap: 30px;
+    width: 100%;
+}
+
+/* KOTAK PERSEGI MOTIVASI (Perubahan Halus/Smooth diatur di sini) */
+.motivation-square {
+    background-color: #1e2430;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    /* Kunci transisi halus ke semua properti selama 0.4 detik */
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.motivation-info {
+    flex: 1.4;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.motivation-info h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #f59e0b;
+    letter-spacing: 0.5px;
+}
+
+.motivation-info p {
+    font-size: 14px;
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+/* PEMBUNGKUS THUMBNAIL VIDEO YOUTUBE */
+.video-thumbnail-wrapper {
+    flex: 1;
+    aspect-ratio: 4 / 3; /* Membuat thumbnail proporsional menyerupai kotak persegi */
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    border: 2px solid #2d3748;
+    transition: all 0.3s ease;
+}
+
+.video-thumbnail-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Tombol Putar Overlay di atas Thumbnail */
+.play-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(245, 158, 11, 0.85);
+    color: #ffffff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    z-index: 2;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   ANIMASI SMOOTH SAAT MOUSE BERADA DI BAGIAN PERSEGI (HOVER EFFECTS)
+   ========================================================================== */
+
+.motivation-square:hover {
+    transform: translateY(-8px); /* Kotak bergeser mulus ke atas */
+    border-color: #f59e0b; /* Garis tepi berubah oranye */
+    box-shadow: 0 15px 35px rgba(245, 158, 11, 0.15), 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Efek beruntun ke thumbnail saat kotak utama di-hover */
+.motivation-square:hover .video-thumbnail-wrapper {
+    border-color: #f59e0b;
+    transform: scale(1.02);
+}
+
+.motivation-square:hover .play-overlay {
+    opacity: 1;
+    background-color: #f59e0b;
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.6);
+}
+
+/* RESPONSIVE LAYOUT PADA LAYAR HANDPHONE */
+@media (max-width: 900px) {
+    .motivation-grid {
+        grid-template-columns: 1fr; /* Berubah menjadi 1 kolom saja vertikal ke bawah */
+        gap: 20px;
+    }
+    
+    .motivation-square {
+        flex-direction: column; /* Konten di dalam kotak menjadi tersusun atas-bawah */
+        padding: 20px;
+        text-align: center;
+    }
+
+    .motivation-info {
+        text-align: center;
+    }
+
+    .video-thumbnail-wrapper {
+        width: 100%;
+        max-width: 300px;
+        aspect-ratio: 16 / 9;
+    }
+}
+
+@media (max-width: 600px) {
+    .motivation-grid {
+        grid-template-columns: 1fr; /* Di laptop 2 kolom kiri-kanan, di HP otomatis berubah jadi 1 kolom vertikal ke bawah */
+    }
+}
+
